@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEEE SAC 2026 - Competition Judge Checklist</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+        
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(233, 69, 96, 0.5);
+        }
+        
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+        }
+        
+        .section-title .badge {
+            background: #e94560;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Precheck Section */
+        .precheck-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            border-left: 4px solid #4ecdc4;
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        .check-item:hover {
+            background: rgba(255,255,255,0.07);
+            transform: translateX(5px);
+        }
+        
+        .check-item.hidden {
+            display: none !important;
+        }
+        
+        .check-item.fail-item {
+            border-left-color: #e94560;
+        }
+        
+        .checkbox {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border: 3px solid #4ecdc4;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .checkbox.checked {
+            background: #4ecdc4;
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .check-item.fail-item .checkbox {
+            border-color: #e94560;
+        }
+        
+        .check-item.fail-item .checkbox.checked {
+            background: #e94560;
+        }
+        
+        .check-content h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        
+        .check-content p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .category-label {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .kit-label {
+            background: #3498db;
+            color: white;
+        }
+        
+        .custom-label {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .both-label {
+            background: #27ae60;
+            color: white;
+        }
+        
+        /* Rubric Section */
+        .rubric-category {
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .rubric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background: rgba(233, 69, 96, 0.2);
+            cursor: pointer;
+        }
+        
+        .rubric-header h3 {
+            font-size: 1.15rem;
+            color: #ff6b6b;
+        }
+        
+        .points-badge {
+            background: #e94560;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .rubric-content {
+            padding: 20px;
+        }
+        
+        .rubric-criteria {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .criteria-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+        }
+        
+        .criteria-item::before {
+            content: '•';
+            color: #4ecdc4;
+            font-size: 1.5rem;
+        }
+        
+        .score-input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin-left: auto;
+        }
+        
+        .score-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+        
+        /* Quick Reference */
+        .quick-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .ref-card {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .ref-card h4 {
+            color: #4ecdc4;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ref-card ul {
+            list-style: none;
+        }
+        
+        .ref-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: #c0c0c0;
+        }
+        
+        .ref-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .ref-card li strong {
+            color: #fff;
+        }
+        
+        /* Total Score */
+        .total-section {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+        
+        .total-section h2 {
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .total-score {
+            background: white;
+            color: #1a1a2e;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        /* Warning Boxes */
+        .warning-box {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .warning-box::before {
+            content: '⚠️';
+            font-size: 1.2rem;
+        }
+        
+        .warning-box p {
+            color: #ff6b6b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Match Controls */
+        .match-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .match-info input, .match-info select {
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .match-info select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 35px;
+        }
+        
+        .match-info select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        
+        .match-info input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .match-info input:focus, .match-info select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+        
+        /* Approved Teams */
+        .approved-teams-list {
+            min-height: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-message {
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+        
+        .approved-team {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(78, 205, 196, 0.15);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .approved-team .team-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .approved-team .team-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #4ecdc4;
+        }
+        
+        .approved-team .team-details {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+        
+        .approved-team .remove-btn {
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid rgba(233, 69, 96, 0.4);
+            color: #ff6b6b;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .approved-team .remove-btn:hover {
+            background: rgba(233, 69, 96, 0.4);
+        }
+        
+        .approve-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
+        }
+        
+        .approve-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(78, 205, 196, 0.4);
+        }
+        
+        .approve-btn:disabled {
+            background: #444;
+            color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .competition-actions {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .copy-btn {
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(78, 205, 196, 0.3);
+        }
+        
+        .bracket-btn {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+        
+        .bracket-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .status-incomplete {
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            color: #ff6b6b;
+        }
+        
+        .status-complete {
+            background: rgba(78, 205, 196, 0.15);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            color: #4ecdc4;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 10px;
+            }
+            
+            .section {
+                background: white;
+                border: 2px solid #333;
+                break-inside: avoid;
+            }
+            
+            header {
+                background: #333;
+            }
+            
+            .checkbox {
+                border-color: #333;
+            }
+            
+            .check-content h3, .rubric-header h3, .section-title h2 {
+                color: #333;
+            }
+            
+            .check-content p, .criteria-item {
+                color: #555;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .total-section {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        
+        /* Admin Mode Styles */
+        .admin-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(155, 89, 182, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .admin-toggle:hover {
+            background: rgba(155, 89, 182, 1);
+            transform: scale(1.05);
+        }
+        
+        .admin-toggle.active {
+            background: #27ae60;
+        }
+        
+        .admin-panel {
+            display: none;
+            background: linear-gradient(135deg, #2d1f3d 0%, #1a1a2e 100%);
+            border: 2px solid rgba(155, 89, 182, 0.5);
+        }
+        
+        .admin-panel.visible {
+            display: block;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .admin-tab.active {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .admin-tab:hover {
+            background: rgba(155, 89, 182, 0.5);
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        .top-teams-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .top-team-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0.05) 100%);
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .top-team-card.gold {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,215,0,0.1) 100%);
+        }
+        
+        .top-team-card.silver {
+            border-color: #c0c0c0;
+            background: linear-gradient(135deg, rgba(192,192,192,0.2) 0%, rgba(192,192,192,0.1) 100%);
+        }
+        
+        .top-team-card.bronze {
+            border-color: #cd7f32;
+            background: linear-gradient(135deg, rgba(205,127,50,0.2) 0%, rgba(205,127,50,0.1) 100%);
+        }
+        
+        .rank-badge {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 2rem;
+        }
+        
+        .top-team-card h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+        
+        .top-team-card .team-meta {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .top-team-card .students-list {
+            background: rgba(0,0,0,0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .top-team-card .students-list h4 {
+            color: #9b59b6;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        
+        .top-team-card .students-list p {
+            color: #e0e0e0;
+            font-size: 0.95rem;
+        }
+        
+        /* Bracket Styles */
+        .bracket-container {
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        
+        .bracket-round {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 200px;
+        }
+        
+        .bracket-match {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .bracket-team {
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            margin: 3px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .bracket-team:hover {
+            background: rgba(78, 205, 196, 0.2);
+        }
+        
+        .bracket-team.winner {
+            background: rgba(78, 205, 196, 0.3);
+            border: 1px solid #4ecdc4;
+        }
+        
+        .bracket-team.loser {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+        
+        .sync-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .sync-status.connected {
+            background: rgba(39, 174, 96, 0.2);
+            color: #27ae60;
+        }
+        
+        .sync-status.disconnected {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+        
+        .sync-status.syncing {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+        
+        .sheets-config {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .sheets-config input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+        
+        .sheets-config button {
+            padding: 10px 20px;
+            background: #27ae60;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .sheets-config button:hover {
+            background: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <button class="admin-toggle" onclick="toggleAdminMode()">🔐 Admin Mode</button>
+    
+    <div class="container">
+        <header>
+            <h1>🤖 IEEE SAC 2026 Judge Checklist</h1>
+            <p>SumoBots • Tug-of-War • MicroMouse</p>
+        </header>
+        
+        <!-- ADMIN PANEL -->
+        <div class="section admin-panel" id="adminPanel">
+            <div class="section-title">
+                <h2>👑 Admin Dashboard</h2>
+                <span class="badge">ADMIN</span>
+            </div>
+            
+            <div class="sync-status disconnected" id="syncStatus">
+                <span>●</span> <span id="syncText">Not connected to Google Sheets</span>
+            </div>
+            
+            <div class="sheets-config">
+                <h4 style="margin-bottom: 10px; color: #9b59b6;">Google Sheets Configuration</h4>
+                <input type="text" id="sheetsUrl" placeholder="Paste your Google Apps Script Web App URL here">
+                <div style="margin-top: 10px;">
+                    <button onclick="connectToSheets()">🔗 Connect</button>
+                    <button onclick="syncToSheets()" style="background: #3498db;">↑ Sync to Sheets</button>
+                    <button onclick="loadFromSheets()" style="background: #9b59b6;">↓ Load from Sheets</button>
+                </div>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminTab('topTeams')">🏆 Top 3 Teams</button>
+                <button class="admin-tab" onclick="showAdminTab('bracket')">🎯 Bracket System</button>
+                <button class="admin-tab" onclick="showAdminTab('allTeams')">📋 All Teams</button>
+                <button class="admin-tab" onclick="showAdminTab('export')">📤 Export Data</button>
+            </div>
+            
+            <div class="admin-content active" id="topTeamsContent">
+                <div class="top-teams-grid" id="topTeamsGrid">
+                    <p style="color: #a0a0a0; text-align: center; padding: 40px;">
+                        No competition results yet. Run a bracket to determine winners.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="admin-content" id="bracketContent">
+                <div style="margin-bottom: 20px;">
+                    <select id="bracketCompetition" style="padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #e0e0e0; margin-right: 10px;">
+                        <option value="sumobots">SumoBots</option>
+                        <option value="tugofwar">Tug-of-War</option>
+                    </select>
+                    <button onclick="generateBracket()" style="padding: 10px 20px; background: #e94560; border: none; border-radius: 8px; color: white; cursor: pointer;">Generate Bracket</button>
+                    <button onclick="resetBracket()" style="padding: 10px 20px; background: rgba(255,255,255,0.1); border: none; border-radius: 8px; color: white; cursor: pointer; margin-left: 10px;">Reset</button>
+                </div>
+                <div class="bracket-container" id="bracketContainer">
+                    <p style="color: #a0a0a0; text-align: center; padding: 40px;">
+                        Approve teams first, then click "Generate Bracket" to create the tournament.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="admin-content" id="allTeamsContent">
+                <div id="allTeamsList"></div>
+            </div>
+            
+            <div class="admin-content" id="exportContent">
+                <div style="display: grid; gap: 15px;">
+                    <button onclick="exportToCSV()" style="padding: 15px 30px; background: #27ae60; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1rem;">
+                        📥 Export All Data to CSV
+                    </button>
+                    <button onclick="exportResults()" style="padding: 15px 30px; background: #3498db; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1rem;">
+                        🏆 Export Competition Results
+                    </button>
+                    <button onclick="clearAllData()" style="padding: 15px 30px; background: #e74c3c; border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 1rem;">
+                        🗑️ Clear All Local Data
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="match-info">
+                <input type="text" placeholder="Judge Name" id="judgeName">
+                <input type="text" placeholder="Team Name" id="teamName">
+                <input type="text" placeholder="University" id="university">
+                <input type="text" placeholder="Student Names" id="studentNames">
+                <select id="competition" onchange="updateCategoryOptions(); filterChecklist(); checkAllCompleted();">
+                    <option value="" disabled selected>Select Competition</option>
+                    <option value="sumobots">SumoBots</option>
+                    <option value="tugofwar">Tug-of-War</option>
+                    <option value="micromouse">MicroMouse</option>
+                </select>
+                <select id="category" onchange="filterChecklist(); checkAllCompleted();" disabled>
+                    <option value="" disabled selected>Select Category</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRECHECK SECTION -->
+        <div class="section">
+            <div class="section-title">
+                <h2>📋 Pre-Competition Safety Inspection</h2>
+                <span class="badge">PASS/FAIL</span>
+            </div>
+            
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <div style="color:#a0a0a0; font-size:0.95rem;">Checklist</div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <input type="checkbox" id="selectAll" style="width:18px;height:18px;" onchange="toggleSelectAll(this)">
+                    <label for="selectAll" style="color:#a0a0a0; font-size:0.95rem; cursor:pointer;">Select all visible</label>
+                </div>
+            </div>
+
+            <div class="precheck-grid" id="precheckGrid">
+                <!-- SUMOBOTS CHECKS -->
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>IEEE Membership Verified</h3>
+                        <p>All team members (1-4 students) are registered IEEE student members. No graduate students allowed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="kit">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Robot Model</h3>
+                        <p>Must be Pololu Zumo 32U4 or similar. Software modifications only — all hardware mods removed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="kit">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Size Compliance</h3>
+                        <p>Length and width under <strong>6 inches</strong>. Weight under <strong>2 lbs</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="custom">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Size Compliance</h3>
+                        <p>Maximum <strong>10cm × 10cm</strong> footprint. Weight under <strong>2 lbs</strong>. No height restriction.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="kit">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Power Source</h3>
+                        <p>Powered by 4 AA batteries only (as built to use).</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="custom">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Power Source</h3>
+                        <p>Powered by removable standard batteries only (AA or AAA).</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Self-Containment</h3>
+                        <p>Robot is self-propelled and self-controlled. No remote control capability. Fully autonomous operation.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Physical Start Mechanism</h3>
+                        <p>Has physical switch/button for team member to start robot. Can use button, clap, whistle, or IR signal.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>5-Second Start Delay</h3>
+                        <p>Robot waits 5 seconds after button press before moving. (Test this!)</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>No Hazardous Components</h3>
+                        <p>No combustion, no projectiles, no destructive/harmful elements. All components remain attached.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="sumobots" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Safe & Non-Offensive</h3>
+                        <p>Robot is non-offensive, non-destructive, and non-harmful to humans and facilities.</p>
+                    </div>
+                </div>
+
+                <!-- TUG-OF-WAR CHECKS -->
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>IEEE Membership Verified</h3>
+                        <p>All team members (1-4 students) are registered IEEE student members. Max 1 graduate student allowed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Robot Model (Mini Pupper 2)</h3>
+                        <p>Must use Mini Pupper 2 base. Software and appearance modifications allowed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Size Compliance</h3>
+                        <p>Max <strong>200mm × 110mm × 150mm</strong> (L×W×H). No part may extend beyond these dimensions.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Weight Compliance</h3>
+                        <p>Total weight (including batteries): <strong>450g ± 50g</strong> (tolerance of 10g allowed).</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Motor Requirements</h3>
+                        <p>Maximum 12 default servo motors. No third-party or modified motors. Legged movement only.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Foot Requirements</h3>
+                        <p>All feet fully exposed. No adhesive glue, suction cups, or tracks. Only legs may contact arena.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Power Source</h3>
+                        <p>Battery only. Max voltage: <strong>7.4V</strong>. Max capacity: <strong>2000mAh</strong>. No mixing capacitors with batteries.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="autonomous">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Autonomous Control</h3>
+                        <p>Robot operates fully autonomously after touch sensor start. No external commands allowed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Rope Hook Attachment</h3>
+                        <p>Robot has functional attachment point for tug-of-war rope hook.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="tugofwar" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Safe & Non-Destructive</h3>
+                        <p>Robot will not damage arena, pollute environment, or pose safety hazard.</p>
+                    </div>
+                </div>
+
+                <!-- MICROMOUSE CHECKS -->
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>IEEE Membership Verified</h3>
+                        <p>All team members are registered IEEE student members attending identified university.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Size Compliance</h3>
+                        <p>Maximum footprint <strong>25cm × 25cm</strong>. Must fit within maze cell (18cm × 18cm walls).</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Self-Contained & Autonomous</h3>
+                        <p>Robot is completely self-contained. No remote control. Fully autonomous maze navigation.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Power Source</h3>
+                        <p>Powered by onboard batteries only. No external power connections during run.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Sensors & Navigation</h3>
+                        <p>Sensors (IR, ultrasonic, etc.) functional. Robot can detect walls and navigate maze.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>No Maze Damage</h3>
+                        <p>Robot will not damage, mark, or alter maze walls. No adhesives or markers.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Start/Stop Control</h3>
+                        <p>Has accessible start button. Can be safely stopped by operator if needed.</p>
+                    </div>
+                </div>
+                
+                <div class="check-item" data-competition="micromouse" data-category="all">
+                    <div class="checkbox" onclick="this.classList.toggle('checked'); checkAllCompleted();"></div>
+                    <div class="check-content">
+                        <h3>Safe & Non-Hazardous</h3>
+                        <p>Robot poses no safety hazard. All components secure. No sharp edges.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <p><strong>AUTOMATIC DISQUALIFICATION:</strong> Any robot that fails safety requirements, starts moving before 5-second delay, or causes harm to humans/facilities. 3 warnings for early starts = forfeit match.</p>
+            </div>
+        </div>
+
+        <!-- APPROVED TEAMS SECTION -->
+        <div class="section">
+            <div class="section-title">
+                <h2>✅ Approved for Competition</h2>
+                <span class="badge" id="teamCount">0 TEAMS</span>
+            </div>
+            
+            <div id="approvedTeams" class="approved-teams-list">
+                <p class="empty-message">No teams approved yet. Complete all precheck items and click "Approve Team" to add.</p>
+            </div>
+            
+            <button id="approveBtn" class="approve-btn" disabled onclick="approveTeam()">
+                ✓ Approve Team for Competition
+            </button>
+            
+            <div id="competitionActions" class="competition-actions" style="display: none;">
+                <div id="bracketActions" style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                    <button class="action-btn copy-btn" onclick="copyTeamNames()">
+                        📋 Copy Team Names
+                    </button>
+                    <a href="https://cflwww.eng.temple.edu/DEB/" target="_blank" class="action-btn bracket-btn">
+                        🏆 Go to Bracket System →
+                    </a>
+                </div>
+                <p id="bracketHelp" style="color: #a0a0a0; font-size: 0.85rem; margin-top: 10px;">
+                    Copy team names and paste into the Double Elimination Bracket system to start the competition.
+                </p>
+                <div id="micromouseActions" style="display: none; margin-top: 20px;">
+                    <button class="action-btn copy-btn" onclick="copyTeamNames()">
+                        📋 Copy Team Names
+                    </button>
+                    <p style="color: #a0a0a0; font-size: 0.85rem; margin-top: 10px;">
+                        MicroMouse uses time-based scoring. Teams run individually and times are recorded.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE -->
+        <div class="section">
+            <div class="section-title">
+                <h2>⚡ Quick Reference for Judges</h2>
+            </div>
+            
+            <div class="quick-ref-grid" id="quickRefGrid">
+                <!-- SUMOBOTS REFERENCE -->
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>🏟️ Arena (Dohyo) Specs</h4>
+                    <ul>
+                        <li><strong>Diameter:</strong> 30 inches (77 cm)</li>
+                        <li><strong>Height:</strong> 3/4 inch</li>
+                        <li><strong>Border Width:</strong> 1 inch</li>
+                        <li><strong>Interference Zone:</strong> 55 inch diameter circle</li>
+                        <li><a href="https://www.geyerinstructional.com/robo-games-sumo-challenge-mat-77cm-diameter/" target="_blank" style="color: #4ecdc4;">View Arena Product →</a></li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>⏱️ Match Structure</h4>
+                    <ul>
+                        <li><strong>Rounds per Match:</strong> Best of 3</li>
+                        <li><strong>Round Duration:</strong> 3 minutes max</li>
+                        <li><strong>Start Delay:</strong> 5 seconds</li>
+                        <li><strong>Tournament:</strong> Double Elimination</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>🚨 Win/Loss Conditions</h4>
+                    <ul>
+                        <li><strong>Win:</strong> Opponent leaves Dohyo first</li>
+                        <li><strong>Win:</strong> Opponent loses power/disabled</li>
+                        <li><strong>Loss:</strong> Any part touches floor outside</li>
+                        <li><strong>Tie:</strong> Round exceeds 3 minutes</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>📢 Start Sequence</h4>
+                    <ul>
+                        <li>1. Place robots parallel at center</li>
+                        <li>2. Referee says "Ready. Set. Go!"</li>
+                        <li>3. Team member presses button</li>
+                        <li>4. All leave interference zone</li>
+                        <li>5. Robots start after 5 seconds</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>⚠️ Warnings & DQ</h4>
+                    <ul>
+                        <li>Early start = Round restart + Warning</li>
+                        <li>3 Warnings = Forfeit match</li>
+                        <li>Safety violation = Possible DQ</li>
+                        <li>Judge's discretion applies</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="sumobots">
+                    <h4>🤝 Special Cases</h4>
+                    <ul>
+                        <li><strong>Mutual Draw:</strong> Both teams agree to tie</li>
+                        <li><strong>Overtime:</strong> 4th round if tied 1-1</li>
+                        <li><strong>Double Tie:</strong> Both go to losers bracket</li>
+                    </ul>
+                </div>
+
+                <!-- TUG-OF-WAR REFERENCE -->
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>🏟️ Arena Specs</h4>
+                    <ul>
+                        <li><strong>Size:</strong> 1400mm × 700mm</li>
+                        <li><strong>Center Line:</strong> Red line divides arena</li>
+                        <li><strong>Green Lines:</strong> Win boundary markers</li>
+                        <li><strong>Rope:</strong> 400mm cotton rope with hooks</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>⏱️ Match Structure</h4>
+                    <ul>
+                        <li><strong>Rounds per Match:</strong> Best of 3</li>
+                        <li><strong>Round Duration:</strong> 120 seconds max</li>
+                        <li><strong>Tournament:</strong> Double Elimination</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>🚨 Win/Loss Conditions</h4>
+                    <ul>
+                        <li><strong>Win:</strong> Pull rope marker past green line</li>
+                        <li><strong>Win:</strong> Opponent's legs stop moving (stall)</li>
+                        <li><strong>Timeout:</strong> Lighter robot wins</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>📢 Pre-Match Setup</h4>
+                    <ul>
+                        <li>1. Hook rope to both robots</li>
+                        <li>2. Place robots so rope is taut</li>
+                        <li>3. Center red marker on center line</li>
+                        <li>4. Robots behind green lines</li>
+                        <li>5. Robot in "command-waiting" state</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>🎮 Autonomous Control</h4>
+                    <ul>
+                        <li><strong>Start:</strong> Touch sensor triggers movement</li>
+                        <li><strong>No intervention</strong> after start</li>
+                        <li>No physical assistance once started</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="tugofwar">
+                    <h4>⚠️ Rules & DQ</h4>
+                    <ul>
+                        <li>No touching robot during match</li>
+                        <li>No intervention after start</li>
+                        <li>Safety violations = Disqualification</li>
+                        <li>Judge's decision is final</li>
+                    </ul>
+                </div>
+
+                <!-- MICROMOUSE REFERENCE -->
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>🏟️ Maze Specs</h4>
+                    <ul>
+                        <li><strong>Grid:</strong> 16 × 16 cells</li>
+                        <li><strong>Cell Size:</strong> 18cm × 18cm</li>
+                        <li><strong>Wall Height:</strong> 5cm</li>
+                        <li><strong>Start:</strong> Corner cell</li>
+                        <li><strong>Goal:</strong> Center 4 cells</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>⏱️ Competition Structure</h4>
+                    <ul>
+                        <li><strong>Exploration Runs:</strong> Multiple allowed</li>
+                        <li><strong>Speed Run:</strong> Fastest time wins</li>
+                        <li><strong>Time Limit:</strong> Per organizer rules</li>
+                        <li><strong>Touches:</strong> Penalties apply</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>🚨 Scoring</h4>
+                    <ul>
+                        <li><strong>Win:</strong> Fastest time to reach goal</li>
+                        <li><strong>Bonus:</strong> Return to start</li>
+                        <li><strong>Penalty:</strong> Wall touches</li>
+                        <li><strong>DNF:</strong> Fails to reach goal</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>📢 Run Procedure</h4>
+                    <ul>
+                        <li>1. Place mouse in start cell</li>
+                        <li>2. Operator presses start</li>
+                        <li>3. Timer begins on first movement</li>
+                        <li>4. Timer stops at goal</li>
+                        <li>5. May continue for return run</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>⚠️ Rules</h4>
+                    <ul>
+                        <li>No maze marking or altering</li>
+                        <li>No external assistance during run</li>
+                        <li>Robot must be fully autonomous</li>
+                        <li>No damage to maze walls</li>
+                    </ul>
+                </div>
+                
+                <div class="ref-card" data-competition="micromouse">
+                    <h4>🔧 Between Runs</h4>
+                    <ul>
+                        <li>May adjust robot settings</li>
+                        <li>May reset/modify algorithm</li>
+                        <li>Cannot physically modify robot</li>
+                        <li>Limited time between runs</li>
+                    </ul>
+                </div>
+
+                <!-- COMMON TO ALL -->
+                <div class="ref-card" data-competition="all" style="border: 2px solid #e94560;">
+                    <h4>⚖️ Judge's Authority</h4>
+                    <ul>
+                        <li><strong>Initial Placement:</strong> Judge determines robot positions before match</li>
+                        <li><strong>Final Decision:</strong> Judge's ruling is final</li>
+                        <li><strong>Respect:</strong> All participants must respect the judge's decisions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="text-align: center; padding: 20px; color: #666; font-size: 0.9rem;">
+            <p>Rowan IEEE Student Branch • IEEE Spring 2026 SAC</p>
+        </footer>
+    </div>
+
+    <script>
+        let approvedTeams = JSON.parse(localStorage.getItem('ieee-sac-approved-teams') || '[]');
+        
+        // Category options for each competition
+        const categoryOptions = {
+            sumobots: [
+                { value: 'kit', label: 'Kit' },
+                { value: 'custom', label: 'Custom' }
+            ],
+            tugofwar: [
+                { value: 'autonomous', label: 'Autonomous' }
+            ],
+            micromouse: [
+                { value: 'standard', label: 'Standard' }
+            ]
+        };
+        
+        // Initialize on load
+        renderApprovedTeams();
+        filterChecklist(); // Hide competition-specific items until selected
+        
+        // Check when team info changes
+        document.querySelectorAll('.match-info input, .match-info select').forEach(input => {
+            input.addEventListener('input', checkAllCompleted);
+            input.addEventListener('change', checkAllCompleted);
+        });
+        
+        function updateCategoryOptions() {
+            const competition = document.getElementById('competition').value;
+            const categorySelect = document.getElementById('category');
+            
+            // Clear current options
+            categorySelect.innerHTML = '<option value="" disabled selected>Select Category</option>';
+            
+            if (competition && categoryOptions[competition]) {
+                const options = categoryOptions[competition];
+                
+                // If only one category, auto-select and hide dropdown
+                if (options.length === 1) {
+                    const option = document.createElement('option');
+                    option.value = options[0].value;
+                    option.textContent = options[0].label;
+                    option.selected = true;
+                    categorySelect.appendChild(option);
+                    categorySelect.style.display = 'none';
+                    categorySelect.disabled = false;
+                    filterChecklist();
+                } else {
+                    // Multiple categories - show dropdown
+                    options.forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt.value;
+                        option.textContent = opt.label;
+                        categorySelect.appendChild(option);
+                    });
+                    categorySelect.style.display = 'block';
+                    categorySelect.disabled = false;
+                }
+            } else {
+                categorySelect.style.display = 'block';
+                categorySelect.disabled = true;
+            }
+        }
+        
+        function filterChecklist() {
+            const competition = document.getElementById('competition').value;
+            const category = document.getElementById('category').value;
+            const checkItems = document.querySelectorAll('.check-item');
+            
+            checkItems.forEach(item => {
+                const itemCompetition = item.getAttribute('data-competition');
+                const itemCategory = item.getAttribute('data-category');
+                
+                // Reset checkbox when filtering
+                item.querySelector('.checkbox').classList.remove('checked');
+                
+                if (!competition || !category) {
+                    // No competition or category selected - hide all
+                    item.style.display = 'none';
+                } else if (itemCompetition === competition && (itemCategory === 'all' || itemCategory === category)) {
+                    // Show items that match competition and category
+                    item.style.display = 'flex';
+                } else {
+                    // Hide items that don't match
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Filter quick reference cards
+            const refCards = document.querySelectorAll('.ref-card');
+            refCards.forEach(card => {
+                const cardCompetition = card.getAttribute('data-competition');
+                if (!competition) {
+                    // No competition selected - hide all except "all"
+                    card.style.display = cardCompetition === 'all' ? 'block' : 'none';
+                } else if (cardCompetition === 'all' || cardCompetition === competition) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        function checkAllCompleted() {
+            const allItems = document.querySelectorAll('.check-item');
+            const visibleItems = Array.from(allItems).filter(item => item.style.display !== 'none');
+            const visibleCheckboxes = visibleItems.map(item => item.querySelector('.checkbox'));
+            const checkedCount = visibleCheckboxes.filter(cb => cb.classList.contains('checked')).length;
+            const teamName = document.getElementById('teamName').value.trim();
+            const competition = document.getElementById('competition').value;
+            const category = document.getElementById('category').value;
+            
+            const allChecked = visibleCheckboxes.length > 0 && checkedCount === visibleCheckboxes.length;
+            const hasTeamInfo = teamName.length > 0 && competition && category;
+            
+            const approveBtn = document.getElementById('approveBtn');
+            approveBtn.disabled = !(allChecked && hasTeamInfo);
+            
+            // Update progress indicator
+            updateStatusIndicator(checkedCount, visibleCheckboxes.length, hasTeamInfo, competition, category);
+
+            // Update select-all checkbox state
+            const selectAllEl = document.getElementById('selectAll');
+            if (selectAllEl) {
+                // If there are no visible checkboxes, uncheck and disable
+                if (visibleCheckboxes.length === 0) {
+                    selectAllEl.checked = false;
+                    selectAllEl.disabled = true;
+                } else {
+                    selectAllEl.disabled = false;
+                    selectAllEl.checked = allChecked;
+                }
+            }
+        }
+        
+        function updateStatusIndicator(checked, total, hasInfo, competition, category) {
+            let statusDiv = document.getElementById('statusIndicator');
+            if (!statusDiv) {
+                statusDiv = document.createElement('div');
+                statusDiv.id = 'statusIndicator';
+                statusDiv.className = 'status-indicator';
+                const precheckSection = document.querySelector('.precheck-grid').parentElement;
+                precheckSection.insertBefore(statusDiv, document.querySelector('#precheckGrid'));
+            }
+            
+            if (!competition) {
+                statusDiv.className = 'status-indicator status-incomplete';
+                statusDiv.innerHTML = '⏳ Please select a competition to see the checklist';
+            } else if (!category) {
+                statusDiv.className = 'status-indicator status-incomplete';
+                statusDiv.innerHTML = '⏳ Please select a category to see the checklist';
+            } else if (checked === total && hasInfo) {
+                statusDiv.className = 'status-indicator status-complete';
+                statusDiv.innerHTML = '✓ All requirements met — Ready to approve!';
+            } else {
+                statusDiv.className = 'status-indicator status-incomplete';
+                const missing = [];
+                if (checked < total) missing.push(`${total - checked} checks remaining`);
+                if (!hasInfo) missing.push('Team name required');
+                statusDiv.innerHTML = '⏳ ' + missing.join(' • ');
+            }
+        }
+        
+        function approveTeam() {
+            const teamName = document.getElementById('teamName').value.trim();
+            const university = document.getElementById('university').value.trim();
+            const studentNames = document.getElementById('studentNames').value.trim();
+            const competition = document.getElementById('competition').value;
+            const category = document.getElementById('category').value;
+            
+            if (!teamName || !competition || !category) return;
+            
+            const competitionNames = {
+                sumobots: 'SumoBots',
+                tugofwar: 'Tug-of-War',
+                micromouse: 'MicroMouse'
+            };
+            
+            const team = {
+                id: Date.now(),
+                name: teamName,
+                university: university || 'N/A',
+                students: studentNames || 'N/A',
+                competition: competitionNames[competition] || competition,
+                category: category,
+                approvedAt: new Date().toLocaleTimeString()
+            };
+            
+            approvedTeams.push(team);
+            localStorage.setItem('ieee-sac-approved-teams', JSON.stringify(approvedTeams));
+            
+            renderApprovedTeams();
+            resetForm();
+        }
+        
+        function renderApprovedTeams() {
+            const container = document.getElementById('approvedTeams');
+            const countBadge = document.getElementById('teamCount');
+            const competitionActions = document.getElementById('competitionActions');
+            const bracketActions = document.getElementById('bracketActions');
+            const bracketHelp = document.getElementById('bracketHelp');
+            const micromouseActions = document.getElementById('micromouseActions');
+            const currentCompetition = document.getElementById('competition').value;
+            
+            if (approvedTeams.length === 0) {
+                container.innerHTML = '<p class="empty-message">No teams approved yet. Complete all precheck items and click "Approve Team" to add.</p>';
+                countBadge.textContent = '0 TEAMS';
+                competitionActions.style.display = 'none';
+            } else {
+                container.innerHTML = approvedTeams.map(team => `
+                    <div class="approved-team">
+                        <div class="team-info">
+                            <span class="team-name">${team.name}</span>
+                            <span class="team-details">${team.university} • ${team.students || 'N/A'} • ${team.competition} (${team.category}) • Approved at ${team.approvedAt}</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeTeam(${team.id})">Remove</button>
+                    </div>
+                `).join('');
+                countBadge.textContent = `${approvedTeams.length} TEAM${approvedTeams.length > 1 ? 'S' : ''}`;
+                competitionActions.style.display = 'block';
+                
+                // Show appropriate actions based on competition type
+                if (currentCompetition === 'micromouse') {
+                    bracketActions.style.display = 'none';
+                    bracketHelp.style.display = 'none';
+                    micromouseActions.style.display = 'block';
+                } else {
+                    bracketActions.style.display = 'flex';
+                    bracketHelp.style.display = 'block';
+                    micromouseActions.style.display = 'none';
+                }
+            }
+        }
+        
+        function copyTeamNames() {
+            const teamNames = approvedTeams.map(t => t.name).join('\n');
+            navigator.clipboard.writeText(teamNames).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓ Copied!';
+                btn.style.background = 'rgba(78, 205, 196, 0.4)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'rgba(78, 205, 196, 0.2)';
+                }, 2000);
+            });
+        }
+        
+        function removeTeam(id) {
+            if (confirm('Remove this team from the approved list?')) {
+                approvedTeams = approvedTeams.filter(t => t.id !== id);
+                localStorage.setItem('ieee-sac-approved-teams', JSON.stringify(approvedTeams));
+                renderApprovedTeams();
+            }
+        }
+        
+        function resetForm() {
+            document.getElementById('teamName').value = '';
+            document.getElementById('university').value = '';
+            document.getElementById('studentNames').value = '';
+            document.getElementById('competition').selectedIndex = 0;
+            document.getElementById('category').innerHTML = '<option value="" disabled selected>Select Category</option>';
+            document.getElementById('category').disabled = true;
+            document.querySelectorAll('.checkbox').forEach(cb => cb.classList.remove('checked'));
+            document.querySelectorAll('.check-item').forEach(item => item.style.display = 'none');
+            document.getElementById('approveBtn').disabled = true;
+            checkAllCompleted();
+        }
+
+        function toggleSelectAll(el) {
+            const allItems = document.querySelectorAll('.check-item');
+            const visibleItems = Array.from(allItems).filter(item => item.style.display !== 'none');
+            const visibleCheckboxes = visibleItems.map(item => item.querySelector('.checkbox'));
+            
+            if (el.checked) {
+                visibleCheckboxes.forEach(cb => {
+                    cb.classList.add('checked');
+                });
+            } else {
+                visibleCheckboxes.forEach(cb => {
+                    cb.classList.remove('checked');
+                });
+            }
+            checkAllCompleted();
+        }
+        
+        // Initialize - hide all checklist items until competition/category is selected
+        document.querySelectorAll('.check-item').forEach(item => item.style.display = 'none');
+        checkAllCompleted();
+        
+        // =====================
+        // ADMIN MODE FUNCTIONS
+        // =====================
+        
+        let isAdminMode = false;
+        let sheetsUrl = localStorage.getItem('sheets-url') || '';
+        let bracketData = JSON.parse(localStorage.getItem('bracket-data') || '{}');
+        let competitionResults = JSON.parse(localStorage.getItem('competition-results') || '{}');
+        
+        // Load saved sheets URL
+        document.getElementById('sheetsUrl').value = sheetsUrl;
+        
+        function toggleAdminMode() {
+            const password = prompt('Enter admin password:');
+            if (password === 'ieee2026') { // Simple password - change in production
+                isAdminMode = !isAdminMode;
+                const panel = document.getElementById('adminPanel');
+                const toggle = document.querySelector('.admin-toggle');
+                
+                if (isAdminMode) {
+                    panel.classList.add('visible');
+                    toggle.classList.add('active');
+                    toggle.innerHTML = '🔓 Exit Admin';
+                    renderAllTeams();
+                    renderTopTeams();
+                } else {
+                    panel.classList.remove('visible');
+                    toggle.classList.remove('active');
+                    toggle.innerHTML = '🔐 Admin Mode';
+                }
+            } else if (password !== null) {
+                alert('Incorrect password');
+            }
+        }
+        
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Content').classList.add('active');
+            
+            if (tabName === 'allTeams') renderAllTeams();
+            if (tabName === 'topTeams') renderTopTeams();
+        }
+        
+        function renderTopTeams() {
+            const grid = document.getElementById('topTeamsGrid');
+            const results = competitionResults;
+            
+            let html = '';
+            
+            ['sumobots', 'tugofwar', 'micromouse'].forEach(comp => {
+                const compResults = results[comp] || [];
+                if (compResults.length > 0) {
+                    const compNames = { sumobots: 'SumoBots', tugofwar: 'Tug-of-War', micromouse: 'MicroMouse' };
+                    html += `<h3 style="color: #9b59b6; margin: 20px 0 15px 0;">${compNames[comp]}</h3>`;
+                    
+                    const medals = ['gold', 'silver', 'bronze'];
+                    const emojis = ['🥇', '🥈', '🥉'];
+                    
+                    compResults.slice(0, 3).forEach((team, index) => {
+                        html += `
+                            <div class="top-team-card ${medals[index]}">
+                                <span class="rank-badge">${emojis[index]}</span>
+                                <h3>${team.name}</h3>
+                                <p class="team-meta">${team.university || 'N/A'} • ${team.category || ''}</p>
+                                <div class="students-list">
+                                    <h4>Team Members:</h4>
+                                    <p>${team.students || 'Not specified'}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            });
+            
+            if (!html) {
+                html = `<p style="color: #a0a0a0; text-align: center; padding: 40px;">
+                    No competition results yet. Run a bracket to determine winners.
+                </p>`;
+            }
+            
+            grid.innerHTML = html;
+        }
+        
+        function renderAllTeams() {
+            const container = document.getElementById('allTeamsList');
+            
+            if (approvedTeams.length === 0) {
+                container.innerHTML = '<p style="color: #a0a0a0; text-align: center; padding: 40px;">No teams approved yet.</p>';
+                return;
+            }
+            
+            let html = '<table style="width: 100%; border-collapse: collapse;">';
+            html += '<tr style="background: rgba(155, 89, 182, 0.3);"><th style="padding: 12px; text-align: left;">Team</th><th style="padding: 12px; text-align: left;">University</th><th style="padding: 12px; text-align: left;">Students</th><th style="padding: 12px; text-align: left;">Competition</th><th style="padding: 12px; text-align: left;">Approved</th></tr>';
+            
+            approvedTeams.forEach(team => {
+                html += `<tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 12px;">${team.name}</td>
+                    <td style="padding: 12px;">${team.university || 'N/A'}</td>
+                    <td style="padding: 12px;">${team.students || 'N/A'}</td>
+                    <td style="padding: 12px;">${team.competition} (${team.category})</td>
+                    <td style="padding: 12px;">${team.approvedAt}</td>
+                </tr>`;
+            });
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+        
+        // =====================
+        // BRACKET SYSTEM
+        // =====================
+        
+        function generateBracket() {
+            const competition = document.getElementById('bracketCompetition').value;
+            const compNames = { sumobots: 'SumoBots', tugofwar: 'Tug-of-War' };
+            const teams = approvedTeams.filter(t => t.competition === compNames[competition]);
+            
+            if (teams.length < 2) {
+                alert('Need at least 2 approved teams for ' + compNames[competition] + ' to generate a bracket.');
+                return;
+            }
+            
+            // Shuffle teams
+            const shuffled = [...teams].sort(() => Math.random() - 0.5);
+            
+            // Create bracket structure for double elimination
+            bracketData[competition] = {
+                teams: shuffled,
+                winners: [],
+                losers: [],
+                matches: [],
+                currentRound: 'winners-1',
+                results: []
+            };
+            
+            // Generate first round matches
+            const numTeams = shuffled.length;
+            const matches = [];
+            
+            for (let i = 0; i < numTeams; i += 2) {
+                if (i + 1 < numTeams) {
+                    matches.push({
+                        id: `w1-${matches.length}`,
+                        team1: shuffled[i],
+                        team2: shuffled[i + 1],
+                        winner: null,
+                        round: 'winners-1'
+                    });
+                } else {
+                    // Bye
+                    matches.push({
+                        id: `w1-${matches.length}`,
+                        team1: shuffled[i],
+                        team2: { name: 'BYE', isBye: true },
+                        winner: shuffled[i],
+                        round: 'winners-1'
+                    });
+                }
+            }
+            
+            bracketData[competition].matches = matches;
+            localStorage.setItem('bracket-data', JSON.stringify(bracketData));
+            
+            renderBracket(competition);
+        }
+        
+        function renderBracket(competition) {
+            const container = document.getElementById('bracketContainer');
+            const data = bracketData[competition];
+            
+            if (!data || !data.matches || data.matches.length === 0) {
+                container.innerHTML = '<p style="color: #a0a0a0; text-align: center; padding: 40px;">No bracket generated yet.</p>';
+                return;
+            }
+            
+            let html = '<div style="display: flex; gap: 30px; overflow-x: auto; padding: 20px 0;">';
+            
+            // Group matches by round
+            const rounds = {};
+            data.matches.forEach(match => {
+                if (!rounds[match.round]) rounds[match.round] = [];
+                rounds[match.round].push(match);
+            });
+            
+            Object.keys(rounds).sort().forEach(round => {
+                const roundName = round.replace('winners-', 'Winners Round ').replace('losers-', 'Losers Round ').replace('finals', 'Finals');
+                html += `<div class="bracket-round"><h4 style="color: #9b59b6; margin-bottom: 15px;">${roundName}</h4>`;
+                
+                rounds[round].forEach(match => {
+                    html += `<div class="bracket-match" data-match-id="${match.id}">`;
+                    
+                    const t1Class = match.winner?.id === match.team1?.id ? 'winner' : (match.winner && match.winner.id !== match.team1?.id ? 'loser' : '');
+                    const t2Class = match.winner?.id === match.team2?.id ? 'winner' : (match.winner && match.winner.id !== match.team2?.id ? 'loser' : '');
+                    
+                    html += `<div class="bracket-team ${t1Class}" onclick="selectWinner('${competition}', '${match.id}', 0)">
+                        <span>${match.team1?.name || 'TBD'}</span>
+                        ${match.winner?.id === match.team1?.id ? '<span>✓</span>' : ''}
+                    </div>`;
+                    
+                    html += `<div class="bracket-team ${t2Class}" onclick="selectWinner('${competition}', '${match.id}', 1)">
+                        <span>${match.team2?.name || 'TBD'}</span>
+                        ${match.winner?.id === match.team2?.id ? '<span>✓</span>' : ''}
+                    </div>`;
+                    
+                    html += '</div>';
+                });
+                
+                html += '</div>';
+            });
+            
+            html += '</div>';
+            
+            // Show finals results if complete
+            if (data.results && data.results.length > 0) {
+                html += '<div style="margin-top: 20px; padding: 15px; background: rgba(39, 174, 96, 0.2); border-radius: 8px;">';
+                html += '<h4 style="color: #27ae60; margin-bottom: 10px;">🏆 Final Results</h4>';
+                data.results.forEach((team, i) => {
+                    const medals = ['🥇', '🥈', '🥉'];
+                    html += `<p style="padding: 5px 0;">${medals[i] || ''} ${i + 1}. ${team.name} - ${team.students || 'N/A'}</p>`;
+                });
+                html += '</div>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function selectWinner(competition, matchId, teamIndex) {
+            const data = bracketData[competition];
+            const match = data.matches.find(m => m.id === matchId);
+            
+            if (!match) return;
+            
+            const winner = teamIndex === 0 ? match.team1 : match.team2;
+            const loser = teamIndex === 0 ? match.team2 : match.team1;
+            
+            if (winner.isBye || loser.isBye) return;
+            
+            match.winner = winner;
+            
+            // Check if round is complete
+            const roundMatches = data.matches.filter(m => m.round === match.round);
+            const allComplete = roundMatches.every(m => m.winner);
+            
+            if (allComplete) {
+                advanceRound(competition, match.round);
+            }
+            
+            localStorage.setItem('bracket-data', JSON.stringify(bracketData));
+            renderBracket(competition);
+        }
+        
+        function advanceRound(competition, completedRound) {
+            const data = bracketData[competition];
+            const roundMatches = data.matches.filter(m => m.round === completedRound);
+            const winners = roundMatches.map(m => m.winner).filter(w => w && !w.isBye);
+            
+            if (winners.length === 1) {
+                // We have a champion!
+                data.results = winners;
+                competitionResults[competition] = winners.map((t, i) => ({
+                    ...t,
+                    rank: i + 1
+                }));
+                localStorage.setItem('competition-results', JSON.stringify(competitionResults));
+                renderTopTeams();
+                alert('🏆 Champion: ' + winners[0].name);
+                return;
+            }
+            
+            // Create next round
+            const roundNum = parseInt(completedRound.split('-')[1]) + 1;
+            const nextRound = `winners-${roundNum}`;
+            
+            for (let i = 0; i < winners.length; i += 2) {
+                if (i + 1 < winners.length) {
+                    data.matches.push({
+                        id: `w${roundNum}-${data.matches.length}`,
+                        team1: winners[i],
+                        team2: winners[i + 1],
+                        winner: null,
+                        round: nextRound
+                    });
+                } else {
+                    // Single team advances (bye)
+                    data.matches.push({
+                        id: `w${roundNum}-${data.matches.length}`,
+                        team1: winners[i],
+                        team2: { name: 'BYE', isBye: true },
+                        winner: winners[i],
+                        round: nextRound
+                    });
+                }
+            }
+        }
+        
+        function resetBracket() {
+            const competition = document.getElementById('bracketCompetition').value;
+            if (confirm('Reset bracket for this competition? All results will be lost.')) {
+                delete bracketData[competition];
+                delete competitionResults[competition];
+                localStorage.setItem('bracket-data', JSON.stringify(bracketData));
+                localStorage.setItem('competition-results', JSON.stringify(competitionResults));
+                document.getElementById('bracketContainer').innerHTML = '<p style="color: #a0a0a0; text-align: center; padding: 40px;">Bracket reset. Click "Generate Bracket" to create a new one.</p>';
+                renderTopTeams();
+            }
+        }
+        
+        // =====================
+        // GOOGLE SHEETS INTEGRATION
+        // =====================
+        
+        function connectToSheets() {
+            sheetsUrl = document.getElementById('sheetsUrl').value.trim();
+            if (!sheetsUrl) {
+                alert('Please enter the Google Apps Script Web App URL');
+                return;
+            }
+            
+            localStorage.setItem('sheets-url', sheetsUrl);
+            updateSyncStatus('syncing', 'Connecting...');
+            
+            fetch(sheetsUrl + '?action=ping')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        updateSyncStatus('connected', 'Connected to Google Sheets');
+                    } else {
+                        updateSyncStatus('disconnected', 'Connection failed');
+                    }
+                })
+                .catch(err => {
+                    updateSyncStatus('disconnected', 'Connection error: ' + err.message);
+                });
+        }
+        
+        function syncToSheets() {
+            if (!sheetsUrl) {
+                alert('Please connect to Google Sheets first');
+                return;
+            }
+            
+            updateSyncStatus('syncing', 'Syncing...');
+            
+            const data = {
+                teams: approvedTeams,
+                bracket: bracketData,
+                results: competitionResults,
+                timestamp: new Date().toISOString()
+            };
+            
+            fetch(sheetsUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'sync', data: data })
+            })
+            .then(() => {
+                updateSyncStatus('connected', 'Synced at ' + new Date().toLocaleTimeString());
+            })
+            .catch(err => {
+                updateSyncStatus('disconnected', 'Sync failed: ' + err.message);
+            });
+        }
+        
+        function loadFromSheets() {
+            if (!sheetsUrl) {
+                alert('Please connect to Google Sheets first');
+                return;
+            }
+            
+            updateSyncStatus('syncing', 'Loading...');
+            
+            fetch(sheetsUrl + '?action=load')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.teams) {
+                        approvedTeams = data.teams;
+                        localStorage.setItem('ieee-sac-approved-teams', JSON.stringify(approvedTeams));
+                    }
+                    if (data.bracket) {
+                        bracketData = data.bracket;
+                        localStorage.setItem('bracket-data', JSON.stringify(bracketData));
+                    }
+                    if (data.results) {
+                        competitionResults = data.results;
+                        localStorage.setItem('competition-results', JSON.stringify(competitionResults));
+                    }
+                    
+                    renderApprovedTeams();
+                    renderAllTeams();
+                    renderTopTeams();
+                    updateSyncStatus('connected', 'Loaded from Sheets');
+                })
+                .catch(err => {
+                    updateSyncStatus('disconnected', 'Load failed: ' + err.message);
+                });
+        }
+        
+        function updateSyncStatus(status, text) {
+            const statusEl = document.getElementById('syncStatus');
+            const textEl = document.getElementById('syncText');
+            statusEl.className = 'sync-status ' + status;
+            textEl.textContent = text;
+        }
+        
+        // =====================
+        // EXPORT FUNCTIONS
+        // =====================
+        
+        function exportToCSV() {
+            let csv = 'Team Name,University,Students,Competition,Category,Approved At\n';
+            approvedTeams.forEach(t => {
+                csv += `"${t.name}","${t.university}","${t.students}","${t.competition}","${t.category}","${t.approvedAt}"\n`;
+            });
+            
+            downloadFile(csv, 'ieee-sac-2026-teams.csv', 'text/csv');
+        }
+        
+        function exportResults() {
+            let text = 'IEEE SAC 2026 Competition Results\n';
+            text += '================================\n\n';
+            
+            ['sumobots', 'tugofwar', 'micromouse'].forEach(comp => {
+                const results = competitionResults[comp];
+                if (results && results.length > 0) {
+                    const compNames = { sumobots: 'SumoBots', tugofwar: 'Tug-of-War', micromouse: 'MicroMouse' };
+                    text += compNames[comp] + '\n';
+                    text += '-'.repeat(20) + '\n';
+                    
+                    results.forEach((team, i) => {
+                        text += `${i + 1}. ${team.name} (${team.university})\n`;
+                        text += `   Students: ${team.students || 'N/A'}\n`;
+                    });
+                    text += '\n';
+                }
+            });
+            
+            downloadFile(text, 'ieee-sac-2026-results.txt', 'text/plain');
+        }
+        
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function clearAllData() {
+            if (confirm('⚠️ This will clear ALL local data including teams, brackets, and results. Continue?')) {
+                localStorage.removeItem('ieee-sac-approved-teams');
+                localStorage.removeItem('bracket-data');
+                localStorage.removeItem('competition-results');
+                approvedTeams = [];
+                bracketData = {};
+                competitionResults = {};
+                renderApprovedTeams();
+                renderAllTeams();
+                renderTopTeams();
+                alert('All data cleared.');
+            }
+        }
+    </script>
+</body>
+</html>
